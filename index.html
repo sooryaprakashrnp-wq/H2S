@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SovereignGrid 2045 — Digital Public Infrastructure & Sovereign Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Global Header -->
+<header class="app-header">
+  <div class="header-inner">
+    <a href="#" class="brand">
+      <div class="brand-icon">
+        <!-- Classical DPI Temple Icon (matches your topic image) -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L2 7V9H22V7L12 2ZM4 11V18H7V11H4ZM10 11V18H14V11H10ZM17 11V18H20V11H17ZM2 20V22H22V20H2Z"/>
+        </svg>
+      </div>
+      <div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-name">SovereignGrid</span>
+          <span class="brand-tag">2045 DPI</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); font-weight:500;">
+          National Trust & Sovereign Cloud Infrastructure
+        </div>
+      </div>
+    </a>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="main-nav">
+      <button class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">
+        <span>🌐</span> Overview
+      </button>
+      <button class="nav-tab" data-tab="dpi" onclick="switchTab('dpi')">
+        <span>🏛️</span> Ghost-ID & Trust
+      </button>
+      <button class="nav-tab" data-tab="payments" onclick="switchTab('payments')">
+        <span>⚡</span> AetherRail Payments
+      </button>
+      <button class="nav-tab" data-tab="security" onclick="switchTab('security')">
+        <span>🛡️</span> AI Cybersecurity
+      </button>
+      <button class="nav-tab" data-tab="nodes" onclick="switchTab('nodes')">
+        <span>☁️</span> Sovereign Cloud
+      </button>
+    </nav>
+
+    <!-- Header Controls -->
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">
+        <span>🌙</span> Dark
+      </button>
+      <button class="theme-toggle-btn" id="audioToggleBtn" onclick="toggleAudio()" title="Sound Effects">
+        <span>🔇</span> Sound: OFF
+      </button>
+      <div class="live-badge" id="statusBadge">
+        <span class="pulse-dot"></span>
+        <span id="statusBadgeText">SOVEREIGN MESH ONLINE</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Application Layout -->
+<main class="app-container">
+
+  <!-- Level-5 Threat Alert Banner (Interactive Drill) -->
+  <div class="incident-banner" id="incidentAlert">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-size:24px;">⚠️</span>
+      <div>
+        <strong style="font-size:14px; font-weight:700;">CRITICAL ALERT: LEVEL-5 SYNTHETIC BOT SWARM BREACH</strong>
+        <p style="font-size:13px; margin-top:2px;">
+          Rogue AI instances attempting 840,000 spoofed credential injections in Region-IN-NORTH.
+        </p>
+      </div>
+    </div>
+    <button class="btn btn-danger btn-sm" onclick="resolveIncident()">
+      ⚡ Deploy Counter-Sentinels & Neutralize
+    </button>
+  </div>
+
+  <!-- Hero Banner -->
+  <div class="page-hero">
+    <div>
+      <h1>Digital Public Infrastructure & Sovereign Cloud</h1>
+      <p>
+        Strengthening the digital rails through sovereign cloud architectures, Zero-Knowledge 
+        Ghost-ID citizen trust layers, sub-millisecond autonomous payments, and post-quantum AI cyber resilience.
+      </p>
+      <div class="hero-badges">
+        <span class="badge primary">Zero-Knowledge DPI</span>
+        <span class="badge success">1,000,000+ TPS Rail</span>
+        <span class="badge">4096-bit Kyber Lattice</span>
+        <span class="badge">Orbital & Subsea Air-Gap</span>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-danger btn-sm" onclick="triggerSimulatedAttack()">
+        🚨 Simulate Cyber Infiltration
+      </button>
+      <button class="btn btn-secondary btn-sm" onclick="switchTab('dpi')">
+        🔍 Test Citizen Verification
+      </button>
+    </div>
+  </div>
+
+  <!-- Top KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span>Sovereign Cloud Uptime</span>
+        <span class="badge success">OPTIMAL</span>
+      </div>
+      <div class="kpi-value">99.999%</div>
+      <div class="kpi-change up">▲ 48,200 post-quantum nodes active</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span>Verified Living Citizens</span>
+        <span class="badge primary">ZK-TRUST</span>
+      </div>
+      <div class="kpi-value">1.418 B</div>
+      <div class="kpi-change up">▲ 100% biological liveness attestation</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span>AetherRail Throughput</span>
+        <span class="badge primary">LIVE</span>
+      </div>
+      <div class="kpi-value"><span id="kpiTps">420.0K</span> <small style="font-size:14px; font-weight:500;">tx/s</small></div>
+      <div class="kpi-change up">▲ Autonomous drone & energy settlement</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span>AI Attacks Neutralized</span>
+        <span class="badge danger">ACTIVE</span>
+      </div>
+      <div class="kpi-value" id="kpiAttacks">14,892</div>
+      <div class="kpi-change down">▼ Sentinel-IX cognitive filter engaged</div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 1: OVERVIEW ==================== -->
+  <div class="tab-panel active" id="panel-overview">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🛰️</span> Tri-Domain Sovereign Network Topology
+          </div>
+          <span class="badge primary">REAL-TIME</span>
+        </div>
+        <canvas id="topologyCanvas" class="network-canvas"></canvas>
+        <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:12.5px; color:var(--text-muted);">
+          <span>● Orbital Laser Constellation (64 Nodes)</span>
+          <span>● Terrestrial Core (840 Smart Cities)</span>
+          <span>● Subsea Geothermal Vault (Andaman)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>📡</span> Live Sovereign Telemetry Log
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('overviewLog').innerHTML=''">Clear</button>
+        </div>
+        <div class="stream-container" id="overviewLog">
+          <!-- Live Telemetry Stream Items -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: GHOST-ID (DPI TRUST) ==================== -->
+  <div class="tab-panel" id="panel-dpi">
+    <div class="grid-2">
+      <!-- Biometric Scanner -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🏛️</span> Zero-Knowledge Biometric Citadel
+          </div>
+          <span class="badge primary">ANTI-DEEPFAKE</span>
+        </div>
+
+        <div class="scanner-display">
+          <div class="reticle-circle" id="scanReticle">
+            <div class="scanner-laser"></div>
+            <!-- Classical Pillar Symbol -->
+            <svg class="temple-svg" id="scanIcon" viewBox="0 0 24 24">
+              <path d="M12 2L2 7V9H22V7L12 2ZM4 11V18H7V11H4ZM10 11V18H14V11H10ZM17 11V18H20V11H17ZM2 20V22H22V20H2Z"/>
+            </svg>
+          </div>
+
+          <h3 id="scanResultTitle" style="font-size:17px; margin-bottom:4px; font-weight:700;">CITIZEN BIOMETRIC SCANNER READY</h3>
+          <p id="scanResultDesc" style="color:var(--text-secondary); font-size:13.5px; margin-bottom:16px;">
+            Test real-time biological liveness vs. synthetic generative AI deepfakes trying to spoof national identity.
+          </p>
+
+          <div style="display:flex; gap:10px; justify-content:center; margin-bottom:14px; flex-wrap:wrap;">
+            <input type="text" id="scanCitizenName" class="form-input" style="max-width:240px;" placeholder="Citizen Name..." value="Dr. Aris Thorne">
+            <button class="btn btn-primary" onclick="runIdentityScan('human')">
+              👤 Verify Human Citizen
+            </button>
+            <button class="btn btn-danger" onclick="runIdentityScan('synthetic')">
+              🤖 Test Rogue AI Impostor
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:13px; font-weight:700;">W3C Verifiable Credential Output:</span>
+            <button class="btn btn-secondary btn-sm" onclick="downloadVerifiableCredential()">
+              💾 Download JSON Credential
+            </button>
+          </div>
+          <pre class="terminal-box" id="credentialJsonOutput">// Ready. Click "Verify Human Citizen" or "Test Rogue AI Impostor" above.</pre>
+        </div>
+      </div>
+
+      <!-- Citizen Directory & Registration -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>📋</span> Citizen Trust Registry & Issue Credential
+          </div>
+          <span class="badge success">POST-QUANTUM DIDs</span>
+        </div>
+
+        <!-- Issue New Credential Form -->
+        <form onsubmit="handleNewCitizenSubmit(event)" style="background:var(--bg-surface-alt); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); margin-bottom:18px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:10px;">Issue New Sovereign Citizen Credential</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div>
+              <label class="form-label">Full Name</label>
+              <input type="text" id="newCitizenName" class="form-input" placeholder="e.g. Maya Patel" required>
+            </div>
+            <div>
+              <label class="form-label">Sovereign Region</label>
+              <select id="newCitizenRegion" class="form-select">
+                <option value="IN-South (Bengaluru)">IN-South (Bengaluru)</option>
+                <option value="IN-North (New Delhi)">IN-North (New Delhi)</option>
+                <option value="IN-West (Mumbai)">IN-West (Mumbai)</option>
+                <option value="IN-East (Kolkata)">IN-East (Kolkata)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <label class="form-label">Biometric Modality</label>
+              <select id="newCitizenBio" class="form-select" style="width:200px;">
+                <option value="Human (Neural Synapse)">Neural Synapse Cadence</option>
+                <option value="Human (Retinal Quantum)">Retinal Quantum Map</option>
+                <option value="Human (Vascular Pulse)">Vascular Micro-Pulse</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success btn-sm" style="margin-top:20px;">
+              ✨ Mint & Register DID
+            </button>
+          </div>
+        </form>
+
+        <!-- Search Table -->
+        <div class="form-group" style="margin-bottom:12px;">
+          <input type="text" id="citizenSearchInput" class="form-input" placeholder="🔍 Search citizens by name, DID, or region...">
+        </div>
+
+        <div class="data-table-wrapper" style="max-height:280px; overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Citizen</th>
+                <th>Decentralized ID (DID)</th>
+                <th>Region</th>
+                <th>Status</th>
+                <th>Trust</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="citizenTableBody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: AETHER-RAIL (PAYMENTS) ==================== -->
+  <div class="tab-panel" id="panel-payments">
+    <div class="grid-2">
+      <!-- Send Payment Form & Controls -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>⚡</span> AetherRail Instant Micro-Settlement (1M+ TPS)
+          </div>
+          <div style="font-weight:700; font-size:14px; color:var(--primary);">
+            Wallet: <span id="walletBalanceDisplay">12,450.80 SC</span>
+          </div>
+        </div>
+
+        <form onsubmit="handlePaymentSubmit(event)" style="margin-bottom:20px;">
+          <div class="form-group">
+            <label class="form-label">Recipient Sovereign DID</label>
+            <input type="text" id="payRecipient" class="form-input" placeholder="did:sgrid:2045:node-902..." value="did:sgrid:2045:node-bengaluru-energy-1" required>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;" class="form-group">
+            <div>
+              <label class="form-label">Amount (Sovereign Credits - SC)</label>
+              <input type="number" id="payAmount" step="0.0001" min="0.0001" class="form-input" placeholder="0.05" value="0.025" required>
+            </div>
+            <div>
+              <label class="form-label">Payment Category</label>
+              <select id="payPurpose" class="form-select">
+                <option value="Autonomous Drone Airway Tariff">Drone Airway Tariff</option>
+                <option value="Geothermal Micro-Grid Settlement">Geothermal Micro-Grid</option>
+                <option value="EV Inductive Fast-Charge Fee">EV Inductive Fast-Charge</option>
+                <option value="Orbital Satellite Telemetry Link">Orbital Telemetry Link</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            ⚡ Send Sovereign Payment (0.004 ms Finality)
+          </button>
+        </form>
+
+        <hr style="border:none; border-top:1px solid var(--border-subtle); margin:18px 0;">
+
+        <!-- TPS Throttle -->
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <label class="form-label" style="margin:0;">Simulated M2M Autonomous Transaction Speed</label>
+            <strong id="tpsValueDisplay" style="color:var(--primary); font-family:var(--font-mono);">420,000 tx/s</strong>
+          </div>
+          <input type="range" min="50000" max="1200000" step="25000" value="420000" class="form-input" style="padding:0; height:8px;" oninput="updateTpsSlider(this.value)">
+        </div>
+
+        <button class="btn btn-secondary" style="width:100%;" onclick="triggerM2MBurst()">
+          🚀 Inject 100,000 Autonomous Machine Payments
+        </button>
+      </div>
+
+      <!-- Live Payment Feed -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>💳</span> Real-Time Settlement Ledger Feed
+          </div>
+          <span class="badge success">INSTANT FINALITY</span>
+        </div>
+        <div class="stream-container" id="paymentsLog">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: AI CYBERSECURITY ==================== -->
+  <div class="tab-panel" id="panel-security">
+    <div class="grid-2">
+      <!-- Sentinel Defense Actions -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🛡️</span> Sentinel-IX AI Defense Controls
+          </div>
+          <span class="badge danger">AI-RESILIENT</span>
+        </div>
+
+        <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:18px;">
+          Autonomous neural agents patrolling sovereign cloud nodes, countering weaponized deepfakes, and rotating lattice cryptography.
+        </p>
+
+        <!-- Key Rotation Card -->
+        <div style="background:var(--bg-surface-alt); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong style="font-size:14px;">4096-bit Kyber Post-Quantum Lattice Rotation</strong>
+              <div id="keyRotationTimestamp" style="font-size:12px; color:var(--text-muted);">Last rotated: 12 minutes ago</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="runKeyRotation()">
+              Rotate Keys
+            </button>
+          </div>
+          <div class="progress-container">
+            <div class="progress-bar success" id="keyRotationProgress" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <!-- Add Custom Firewall Rule -->
+        <form onsubmit="addCustomFirewallRule(event)" style="background:var(--bg-surface-alt); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:10px;">Deploy Sovereign Defense Rule</div>
+          <div class="form-group">
+            <label class="form-label">Target Threat Signature / Proxy Range</label>
+            <input type="text" id="newRuleTarget" class="form-input" placeholder="e.g. Rogue-Neural-Swarm-v4 [192.0.2.0/24]" required>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="form-group">
+            <div>
+              <label class="form-label">Action</label>
+              <select id="newRuleAction" class="form-select">
+                <option value="Quarantined">Quarantined</option>
+                <option value="Active Inspection">Active Inspection</option>
+                <option value="Drop & Alert">Drop & Alert</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Threat Severity</label>
+              <select id="newRuleThreat" class="form-select">
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;">
+            🛡️ Add Sentinel Rule
+          </button>
+        </form>
+      </div>
+
+      <!-- Active Firewall Table & Combat Log -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>⚔️</span> Active Defensive Quarantine & Rules
+          </div>
+          <span class="badge primary">SENTINEL-IX</span>
+        </div>
+
+        <div class="data-table-wrapper" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Target Threat</th>
+                <th>Action</th>
+                <th>Severity</th>
+                <th>Hits</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="firewallTableBody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-weight:700; font-size:13.5px; margin-bottom:8px;">Live Combat Log:</div>
+        <div class="stream-container" id="sentinelLog" style="height:150px;">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 5: SOVEREIGN CLOUD NODES ==================== -->
+  <div class="tab-panel" id="panel-nodes">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>☁️</span> Sovereign Cloud Nodes & Air-Gap Controller
+          </div>
+          <span class="badge success">5 REGIONS</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">
+          In 2045, critical infrastructure can be instantly air-gapped from external terrestrial networks, 
+          falling back to quantum laser satellite links and subsea vaults.
+        </p>
+
+        <div id="nodesListContainer">
+          <!-- Populated dynamically via JS with Air-Gap toggle buttons -->
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🔒</span> Tri-Domain Sovereignty Architecture
+          </div>
+          <span class="badge primary">SPECS</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:13.5px;">
+          <div style="background:var(--bg-surface-alt); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+            <strong style="color:var(--primary);">1. Low-Earth Orbit Constellation (LEO)</strong>
+            <p style="color:var(--text-secondary); margin-top:4px;">
+              64 interconnected microsatellites providing optical laser cross-links, immune to terrestrial fiber severance.
+            </p>
+          </div>
+          <div style="background:var(--bg-surface-alt); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+            <strong style="color:var(--success);">2. Terrestrial Smart Micro-Grids</strong>
+            <p style="color:var(--text-secondary); margin-top:4px;">
+              840 municipal data pods equipped with local hardware security modules (HSMs) and zero-knowledge identity validators.
+            </p>
+          </div>
+          <div style="background:var(--bg-surface-alt); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+            <strong style="color:var(--accent-purple);">3. Subsea Geothermal Vaults</strong>
+            <p style="color:var(--text-secondary); margin-top:4px;">
+              Naturally cooled, submerged hyper-secure archives maintaining immutable sovereign ledger backups.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="app-footer">
+  <div>
+    <strong>SovereignGrid 2045</strong> — Digital Public Infrastructure (DPI) & Sovereign Cloud Republic
+  </div>
+  <div>
+    Light UI Architecture · Zero-Knowledge Trust · AI-Resilient Cybersecurity
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
